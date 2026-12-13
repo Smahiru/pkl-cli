@@ -63,14 +63,6 @@ PKL_CAMERA_ID=1
 # PKL_DEFAULT_LNG=
 ```
 
-Keep sensitive and temporary files out of version control by adding them to `.gitignore`:
-
-```gitignore
-.env
-preview_absen.jpg
-__pycache__/
-```
-
 ## Usage
 
 ### Check status
