@@ -14,6 +14,11 @@ A lightweight command-line client for `pkl.smkn1wonosobo.sch.id`. Submit attenda
 
 ## Installation
 
+Clone the repository (or download the latest archive from **Releases**):
+
+```bash
+git clone [https://github.com/](https://github.com/)<username>/<repo-name>.git
+cd <repo-name>
 ### Termux (Android)
 
 1. Install the **Termux:API** app from the same source as Termux (F-Droid or GitHub).
