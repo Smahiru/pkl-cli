@@ -305,16 +305,7 @@ class PklClient:
         self.base_url = base_url.rstrip("/")
         self.cookie_path = cookie_path
         self.session = requests.Session()
-        self.session.headers.update(
-            {
-                "User-Agent": (
-                    "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 "
-                    "(KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
-                ),
-                "Origin": self.base_url,
-                "Referer": f"{self.base_url}/siswa/dashboard",
-            }
-        )
+        pass
         self._load_cookies()
 
     def _load_cookies(self) -> None:

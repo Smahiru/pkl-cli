@@ -1,4 +1,6 @@
-.env
-__pycache__/
 *.jpg
+*.pyc
+.env
 .pkl_cookies.json
+__pycache__/
+preview_absen.jpg
