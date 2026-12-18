@@ -4,3 +4,4 @@
 .pkl_cookies.json
 __pycache__/
 preview_absen.jpg
+*.bak

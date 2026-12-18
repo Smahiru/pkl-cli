@@ -20,9 +20,10 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 import requests
-from requests.utils import cookiejar_from_dict, dict_from_cookiejar
+from requests.utils import dict_from_cookiejar
 
 try:
     from PIL import Image, ImageOps
@@ -305,7 +306,6 @@ class PklClient:
         self.base_url = base_url.rstrip("/")
         self.cookie_path = cookie_path
         self.session = requests.Session()
-        pass
         self._load_cookies()
 
     def _load_cookies(self) -> None:
@@ -314,7 +314,10 @@ class PklClient:
         try:
             data = json.loads(self.cookie_path.read_text(encoding="utf-8"))
             if isinstance(data, dict):
-                self.session.cookies = cookiejar_from_dict(data)
+                host = urlparse(self.base_url).hostname or ""
+                for name, value in data.items():
+                    if isinstance(name, str) and isinstance(value, str):
+                        self.session.cookies.set(name, value, domain=host, path="/")
         except (json.JSONDecodeError, OSError):
             self.cookie_path.unlink(missing_ok=True)
 
@@ -337,6 +340,8 @@ class PklClient:
             return dash_resp.text
 
         log.info("Session expired or missing; authenticating")
+        self.session.cookies.clear()
+        self.cookie_path.unlink(missing_ok=True)
         login_page = self.session.get(
             f"{self.base_url}/auth/login",
             timeout=REQUEST_TIMEOUT,
@@ -364,7 +369,8 @@ class PklClient:
             and "auth/logout" not in auth_resp.text.lower()
         ):
             raise RuntimeError(
-                "Authentication failed; verify PKL_USERNAME and PKL_PASSWORD"
+                f"Authentication failed (status={auth_resp.status_code}, "
+                f"url={auth_resp.url}); verify PKL_USERNAME and PKL_PASSWORD"
             )
 
         self._save_cookies()
